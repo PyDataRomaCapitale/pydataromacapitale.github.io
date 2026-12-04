@@ -235,13 +235,34 @@ document.addEventListener('DOMContentLoaded', function() {
         return { control, dots: Array.from(dotsWrap.children) };
     };
 
-    const updateSnapUI = () => {
-        if (!snapUI) return;
-        snapUI.dots.forEach((dot, idx) => {
-            const isActive = idx === activeIndex;
-            dot.classList.toggle('active', isActive);
-            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+    const navLinks = Array.from(document.querySelectorAll('.navbar .nav-link[href*="#"]'));
+
+    const updateNavActive = () => {
+        if (!navLinks.length || !snapSections.length) return;
+        const activeSection = snapSections[activeIndex];
+        const activeId = activeSection?.id || '';
+        navLinks.forEach(link => {
+            const hashIndex = link.getAttribute('href')?.indexOf('#') ?? -1;
+            const targetId = hashIndex !== -1 ? link.getAttribute('href').slice(hashIndex + 1) : '';
+            const isMatch = Boolean(activeId && targetId === activeId);
+            link.classList.toggle('active', isMatch);
+            if (isMatch) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
+    };
+
+    const updateSnapUI = () => {
+        if (snapUI) {
+            snapUI.dots.forEach((dot, idx) => {
+                const isActive = idx === activeIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+        }
+        updateNavActive();
     };
 
     const snapUI = createSnapControls();
@@ -391,6 +412,66 @@ document.addEventListener('DOMContentLoaded', function() {
             } catch (error) {
                 console.warn('Unable to copy share link', error);
             }
+        });
+    });
+
+    // Client-side .ics calendar download for event detail pages
+    const calendarButtons = Array.from(document.querySelectorAll('.calendar-download-btn'));
+    const escapeIcsText = (value) => (value || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+
+    const formatIcsLocal = (date) => {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    };
+
+    calendarButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const title = button.dataset.icsTitle || document.title;
+            const startRaw = button.dataset.icsStart;
+            if (!startRaw) return;
+
+            const startDate = new Date(startRaw);
+            if (Number.isNaN(startDate.getTime())) return;
+
+            const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000); // default 2h meetup
+            const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const location = button.dataset.icsLocation || '';
+            const url = button.dataset.icsUrl || window.location.href;
+            const summary = button.dataset.icsSummary || '';
+            const description = url ? `${summary ? summary + '\n\n' : ''}RSVP: ${url}` : summary;
+            const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pydata-roma-event';
+
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//PyData Roma Capitale//Website//EN',
+                'CALSCALE:GREGORIAN',
+                'BEGIN:VEVENT',
+                `UID:${slug}-${formatIcsLocal(startDate)}@pydataroma.python.it`,
+                `DTSTAMP:${nowStamp}`,
+                `DTSTART:${formatIcsLocal(startDate)}`,
+                `DTEND:${formatIcsLocal(endDate)}`,
+                `SUMMARY:${escapeIcsText(title)}`,
+                location ? `LOCATION:${escapeIcsText(location)}` : '',
+                description ? `DESCRIPTION:${escapeIcsText(description)}` : '',
+                url ? `URL:${url}` : '',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].filter(Boolean).join('\r\n');
+
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+            const downloadUrl = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = downloadUrl;
+            anchor.download = `${slug}.ics`;
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+            window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
         });
     });
 });
