@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>{% if page and page.title %}{{ page.title }} · {% endif %}{{ SITENAME }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1824">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -28,47 +29,44 @@
             .navbar-toggler {
                 display: none !important;
             }
-
-            html {
-              -ms-overflow-style: auto; /* IE and Edge */
-              scrollbar-width: auto; /* Firefox */
-            }
-
-            html::-webkit-scrollbar {
-              display: auto;
-            }
         </style>
     </noscript>
 </head>
 <body>
-<div class="parallax-background">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="parallax-background" aria-hidden="true">
     <div class="parallax-layer layer-sky"></div>
     <div class="layer-wrapper layer-wrapper-0"><div class="parallax-layer layer-0" data-speed="0.00375" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-1"><div class="parallax-layer layer-1" data-speed="0.0075" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-2"><div class="parallax-layer layer-2" data-speed="0.0125" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-3"><div class="parallax-layer layer-3" data-speed="0.015" data-offset="0" data-lift="-7"></div></div>
 </div>
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" aria-label="Main navigation">
     <div class="container">
-        <a class="navbar-brand fw-bold text-uppercase" href="{{ SITEURL }}/" title="{{ SITENAME }}">
-            <img src="{{ SITEURL }}/theme/images/logos/cube_logo.svg" alt="PyData" class="brand-logo" aria-hidden="true">
-            <img src="{{ SITEURL }}/theme/images/logos/snake_logo.svg" alt="{{ SITENAME }}" class="brand-logo" aria-hidden="true">
+        <a class="navbar-brand fw-bold text-uppercase" href="{{ SITEURL }}/" title="{{ SITENAME }}" aria-label="{{ SITENAME }} — Home">
+            <img src="{{ SITEURL }}/theme/images/logos/cube_logo.svg" alt="" class="brand-logo" aria-hidden="true">
+            <img src="{{ SITEURL }}/theme/images/logos/snake_logo.svg" alt="" class="brand-logo" aria-hidden="true">
         </a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav ms-auto">
                 {% for title, url in MENUITEMS %}
-                <li class="nav-item"><a class="nav-link" href="{{ url }}">{{ title }}</a></li>
+                {% set is_external = url.startswith('http://') or url.startswith('https://') %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                        {{ title }}{% if is_external %} <i class="bi bi-box-arrow-up-right nav-external-icon" aria-hidden="true"></i>{% endif %}
+                    </a>
+                </li>
                 {% endfor %}
             </ul>
         </div>
     </div>
 </nav>
-<div class="content">
+<main id="main-content" class="content" tabindex="-1">
     {% block content %}{% endblock %}
-</div>
+</main>
 <footer class="py-4 bg-dark text-white">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <!-- copyright -->
@@ -78,11 +76,11 @@
         <div class="d-flex gap-3">
             {% for name, url, icon in SOCIAL %}
             {% if icon == "meetup" %}
-            <a class="social-link" href="{{ url }}" aria-label="{{ name }}">
+            <a class="social-link" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}">
                 <img src="{{ SITEURL }}/images/meetup.svg" alt="" class="icon-img">
             </a>
             {% else %}
-            <a class="social-link" href="{{ url }}" aria-label="{{ name }}"><i class="{{ icon }}"></i></a>
+            <a class="social-link" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}"><i class="{{ icon }}" aria-hidden="true"></i></a>
             {% endif %}
             {% endfor %}
         </div>

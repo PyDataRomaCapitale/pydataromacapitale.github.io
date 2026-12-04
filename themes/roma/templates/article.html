@@ -5,6 +5,10 @@
 <section class="article-shell py-5">
   <div class="container">
     <article class="floating-card event-detail-card">
+      <a class="event-back-link" href="{{ SITEURL }}/#event">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Back to events</span>
+      </a>
       <div class="event-detail-topline">Upcoming event</div>
       <p class="event-card-date event-detail-date">
         <i class="bi bi-calendar3" aria-hidden="true"></i>
@@ -17,14 +21,14 @@
       {% if event_location %}
       <div class="event-detail-meta">
         <span class="event-meta-chip">
-          <i class="bi bi-geo-alt"></i>
+          <i class="bi bi-geo-alt" aria-hidden="true"></i>
           <span>{{ event_location }}</span>
         </span>
       </div>
       {% endif %}
       <div class="event-detail-actions">
         {% if event_link %}
-        <a class="btn btn-roma event-meetup-btn" href="{{ event_link }}" target="_blank" rel="noopener">
+        <a class="btn btn-roma event-meetup-btn" href="{{ event_link }}" target="_blank" rel="noopener noreferrer">
           <img src="{{ SITEURL }}/images/meetup.svg" alt="" aria-hidden="true" class="event-meetup-btn-icon">
           <span>RSVP on Meetup</span>
         </a>
@@ -38,7 +42,7 @@
             class="event-share-button event-share-button-linkedin"
             href="https://www.linkedin.com/sharing/share-offsite/?url={{ event_link|urlencode }}"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             <i class="bi bi-linkedin" aria-hidden="true"></i>
             <span>Share on LinkedIn</span>
