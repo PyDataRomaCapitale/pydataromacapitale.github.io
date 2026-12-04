@@ -13,8 +13,10 @@ DEFAULT_LANG = "en"
 THEME = "themes/roma"
 
 MENUITEMS = [
-    ("About", "/#about"),
     ("Events", "/#event"),
+    ("Community", "/#stay-connected"),
+    ("About", "/#about"),
+    ("Board", "/#board"),
     ("Code of Conduct", "https://pydata.org/code-of-conduct/"),
 ]
 
@@ -38,14 +40,14 @@ BOARD_MEMBERS = [
         "photo": "images/people/Carmela.jpg",
         "linkedin": "https://www.linkedin.com/in/carmela-salandr%C3%ACa-843162178/",
         "role": "Organizer",
-        "tagline": "Data Engineer @ ELIS Innovation Hub ",
+        "tagline": "Data Engineer @ ELIS Innovation Hub",
     },
     {
         "name": "Francesco Conti",
         "photo": "images/people/Francesco.jpg",
         "linkedin": "https://www.linkedin.com/in/francesco-conti-32913b135/",
         "role": "Organizer",
-        "tagline": "Data Scientist @ Agile lab",
+        "tagline": "Data Scientist @ Agile Lab",
     },
     {
         "name": "Carlo A. Venditti",
@@ -59,14 +61,14 @@ BOARD_MEMBERS = [
         "photo": "images/people/Marco.jpg",
         "linkedin": "https://www.linkedin.com/in/marcosciacovelli/",
         "role": "Organizer",
-        "tagline": "Data Platform Specialist @Verisure",
+        "tagline": "Data Platform Specialist @ Verisure",
     },
     {
         "name": "Vanessa Iannozzi",
         "photo": "images/people/Vanessa.jpg",
         "linkedin": "https://www.linkedin.com/in/vanessa-iannozzi-01903725a/",
         "role": "Organizer",
-        "tagline": "Data Scientist presso ELIS Innovation Hub",
+        "tagline": "Data Scientist @ ELIS Innovation Hub",
     },
 ]
 

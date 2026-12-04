@@ -33,6 +33,18 @@
           <span>RSVP on Meetup</span>
         </a>
         {% endif %}
+        <button
+          class="btn event-outline-btn event-calendar-btn calendar-download-btn"
+          type="button"
+          data-ics-title="{{ article.title }}"
+          data-ics-start="{{ article.date.strftime('%Y-%m-%dT%H:%M:%S') }}"
+          data-ics-location="{{ event_location or '' }}"
+          data-ics-url="{{ event_link or '' }}"
+          data-ics-summary="{{ article.summary|striptags if article.summary else '' }}"
+        >
+          <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+          <span>Add to calendar</span>
+        </button>
       </div>
       {% if event_link %}
       <div class="event-share-row" aria-label="Share event link">

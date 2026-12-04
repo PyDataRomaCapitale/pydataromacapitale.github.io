@@ -127,6 +127,10 @@ button:focus-visible {
   color: #fff !important;
 }
 
+.nav-link.active {
+  color: #ffb763 !important;
+}
+
 .nav-external-icon {
   font-size: 0.78em;
   opacity: 0.75;
@@ -519,13 +523,79 @@ body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   align-items: center;
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
+.hero-grid--single {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
 .hero-copy {
   max-width: 720px;
+}
+
+.hero-event-spotlight {
+  width: 100%;
+}
+
+.hero-spotlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  border-radius: 22px;
+  text-decoration: none;
+  color: #eef4fb;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 52, 74, 0.86),
+    rgba(9, 21, 34, 0.9)
+  );
+  border: 1px solid rgba(255, 209, 143, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-spotlight-card:hover,
+.hero-spotlight-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 209, 143, 0.58);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+.hero-spotlight-card .hero-kicker {
+  align-self: flex-start;
+  font-size: 0.74rem;
+}
+
+.hero-spotlight-title {
+  display: block;
+  margin: 0;
+  padding-bottom: 0;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  color: #f7fbff;
+}
+
+.hero-spotlight-title::after {
+  display: none;
+}
+
+.hero-spotlight-card:hover .event-card-cta,
+.hero-spotlight-card:focus-visible .event-card-cta {
+  color: #ffbf78;
+}
+
+.hero-spotlight-card:hover .event-card-cta i,
+.hero-spotlight-card:focus-visible .event-card-cta i {
+  transform: translateX(3px);
 }
 
 .hero-kicker {
@@ -743,7 +813,14 @@ body {
   margin-top: 2%;
 }
 
-/* square icon buttons */
+.social-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* square icon buttons (used in footer) */
 .social-link {
   display: flex;
   align-items: center;
@@ -755,13 +832,39 @@ body {
   color: #dfe9f3; /* glyph colour */
   font-size: 2rem;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   border: 1px solid var(--stroke);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
+/* labeled pill buttons (used in Stay connected strip) */
+.social-pill {
+  width: auto;
+  height: auto;
+  min-height: 3.4rem;
+  padding: 0.75rem 1.35rem;
+  gap: 0.7rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.social-pill .social-label {
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  color: #eef4fb;
+  transition: color 0.2s ease;
+}
+
+.social-pill:hover .social-label,
+.social-pill:focus-visible .social-label {
+  color: #ffb763;
+}
+
 .social-link:hover {
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-3px);
+  border-color: rgba(255, 209, 143, 0.35);
+  background: rgba(255, 255, 255, 0.1);
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
 }
 
@@ -825,10 +928,45 @@ footer .social-link {
   --text-blue: #00324c;
 }
 
-/* global PyData block */
+/* global PyData & local chapter block */
 .about-strip {
   background: transparent;
   color: #e9f0f6;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: left;
+}
+
+.about-kicker {
+  display: inline-flex;
+  align-self: center;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd18f;
+}
+
+.about-panel .page-description {
+  text-align: left;
+  width: 100%;
+  max-width: 65ch;
 }
 
 /* local chapter block */
@@ -1364,9 +1502,17 @@ h2::after {
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  min-width: min(100%, 18rem);
+  min-width: min(100%, 16rem);
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+}
+
+.event-calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
 }
 
 .event-meetup-btn-icon {
@@ -1425,6 +1571,14 @@ section {
 
 /* Tablets and smaller (max-width: 992px) */
 @media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
   .navbar-brand {
     font-size: 1.2rem;
   }
@@ -1494,6 +1648,10 @@ section {
     text-align: center;
   }
 
+  .hero-spotlight-card {
+    text-align: left;
+  }
+
   .hero-actions {
     justify-content: center !important;
   }
@@ -1510,7 +1668,8 @@ section {
     font-size: 1.1rem;
   }
 
-  .btn-roma {
+  .btn-roma,
+  .hero-actions .event-outline-btn {
     font-size: 1rem;
     padding: 0.7rem 1.3rem;
     width: 100%;
@@ -1521,6 +1680,14 @@ section {
     width: 3.5rem;
     height: 3.5rem;
     font-size: 1.75rem;
+  }
+
+  .social-pill {
+    width: auto;
+    height: auto;
+    min-height: 3.1rem;
+    padding: 0.65rem 1.15rem;
+    font-size: 0.95rem;
   }
 
   .social-link i {
@@ -1607,11 +1774,12 @@ section {
     font-size: 0.95rem;
   }
 
-  .btn-roma {
+  .btn-roma,
+  .hero-actions .event-outline-btn {
     font-size: 0.95rem;
-    padding: 0.6rem 1.1rem;
+    padding: 0.65rem 1.1rem;
     width: 100%;
-    border-radius: 0.4rem;
+    border-radius: 0.65rem;
   }
 
   .social-link {
@@ -1619,6 +1787,15 @@ section {
     height: 3rem;
     font-size: 1.5rem;
     border-radius: 0.6rem;
+  }
+
+  .social-pill {
+    width: auto;
+    height: auto;
+    min-height: 2.9rem;
+    padding: 0.6rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
   }
 
   .social-link i {
@@ -1774,7 +1951,7 @@ section {
   }
 }
 
-/* Very small screens: full-bleed cards */
+/* Very small screens: compact floating-card gutters so skyline peeks around edges */
 @media (max-width: 540px) {
   .content {
     max-width: none;
@@ -1784,21 +1961,20 @@ section {
   .about-roma-strip .container,
   .board-strip .container,
   #event .container {
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
   .floating-card {
     width: 100%;
     max-width: none;
     margin: 0;
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
-    padding: 1.4rem 1.15rem;
+    border-radius: 16px;
+    border: 1px solid var(--stroke);
+    padding: 1.35rem 1.1rem;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
   }
   .floating-card::after {
-    border-radius: 0;
+    border-radius: 16px;
   }
 }
 
@@ -1865,7 +2041,8 @@ section {
   }
 
   .floating-card,
-  .hero-visual .floating-visual {
+  .hero-visual .floating-visual,
+  .hero-spotlight-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: linear-gradient(
@@ -1891,7 +2068,8 @@ section {
 }
 
 .webview-safe .floating-card,
-.webview-safe .hero-visual .floating-visual {
+.webview-safe .hero-visual .floating-visual,
+.webview-safe .hero-spotlight-card {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   background: rgba(12, 28, 42, 0.92) !important;

@@ -1,8 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
+{% set event_state = namespace(items=[], seen=[]) %}
+{% for article in articles|sort(attribute='date') %}
+{% if article.tags and 'event' in article.tags %}
+{% set event_key = (article.title ~ '|' ~ article.date.strftime('%Y-%m-%d %H:%M'))|lower %}
+{% if event_key not in event_state.seen %}
+{% set _ = event_state.seen.append(event_key) %}
+{% set _ = event_state.items.append(article) %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% set next_event = event_state.items[0] if event_state.items else None %}
+
 <!-- Hero -->
 <header class="hero-image snap-section" data-title="Home">
-    <div class="container hero-grid">
+    <div class="container hero-grid{% if not next_event %} hero-grid--single{% endif %}">
         <div class="hero-copy">
             <h1 class="hero-title-logo">
                 <img src="{{ SITEURL }}/theme/images/logos/pydata_roma_capitale_logo.svg" alt="PyData Roma Capitale" class="main-logo">
@@ -13,165 +25,51 @@
             </p>
             <div class="d-grid d-sm-flex hero-actions">
                 <a href="{{ MEETUP_LINK }}" target="_blank" rel="noopener noreferrer" class="btn btn-roma">Join our Meetup</a>
-                <a href="{{ CFP_LINK }}" target="_blank" rel="noopener noreferrer" class="btn btn-roma">Propose a talk</a>
+                <a href="{{ CFP_LINK }}" target="_blank" rel="noopener noreferrer" class="btn event-outline-btn">Propose a talk</a>
             </div>
         </div>
-        <div class="hero-visual" hidden>
-            <div class="floating-visual logo-visual">
-                <div class="logo-stack" aria-hidden="true">
-                    <img src="{{ SITEURL }}/theme/images/logos/pydata_logo.svg" alt="PyData Roma Capitale" class="main-logo">
-                </div>
-            </div>
-        </div>
+        {% if next_event %}
+        {% set next_location = next_event.metadata.get('location') if next_event.metadata else None %}
+        <aside class="hero-event-spotlight" aria-label="Next upcoming meetup">
+            <a class="hero-spotlight-card" href="{{ SITEURL }}/{{ next_event.url }}">
+                <span class="hero-kicker">
+                    <i class="bi bi-stars" aria-hidden="true"></i>
+                    Next Meetup
+                </span>
+                <p class="event-card-date">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    <span>{{ next_event.date.strftime("%A, %B %-d, %Y") }}</span>
+                </p>
+                <h2 class="hero-spotlight-title">{{ next_event.title }}</h2>
+                {% if next_location %}
+                <p class="event-card-location">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    <span>{{ next_location }}</span>
+                </p>
+                {% endif %}
+                <span class="event-card-cta">
+                    View details &amp; RSVP <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </span>
+            </a>
+        </aside>
+        {% endif %}
     </div>
-    <a class="scroll-cue" href="#stay-connected" aria-label="Scroll to next section">
+    <a class="scroll-cue" href="#event" aria-label="Scroll to upcoming events">
         <i class="bi bi-chevron-down" aria-hidden="true"></i>
     </a>
 </header>
 
-<!-- Social block -->
-<section id="stay-connected" class="social-strip text-center snap-section" data-title="Stay connected">
-    <div class="container floating-card">
-        <div class="section-heading justify-content-center">
-            <h2 class="fw-bold mb-0">Stay connected</h2>
-        </div>
-
-        <div class="d-flex justify-content-center flex-wrap gap-4">
-            {% for name, url, icon in SOCIAL %}
-            {% if icon == "meetup" %}
-            <a class="social-link" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}">
-                <img src="{{ SITEURL }}/images/meetup.svg" alt="" class="icon-img">
-            </a>
-            {% else %}
-            <a class="social-link" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}">
-                <i class="{{ icon }}" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% endfor %}
-        </div>
-    </div>
-
-</section>
-
-<!-- About – global PyData -->
-<section id="about" class="about-strip text-center snap-section" data-title="PyData">
-    <div class="container floating-card">
-        <div class="section-heading justify-content-center">
-            <h2 class="fw-bold mb-0">PyData</h2>
-        </div>
-        <div class="page-description section-lead">
-            <p>
-                <strong>PyData</strong> is an educational program of
-                <a href="https://numfocus.org" target="_blank" rel="noopener noreferrer">NumFOCUS</a>,
-                a 501(c)(3) non‑profit dedicated to sustainable open‑source. PyData gives
-                users and developers of data‑analysis tools a forum to learn and share.
-            </p>
-
-            <p>
-                The global PyData network discusses best practices, new approaches, and
-                emerging tech for data management, analytics, and visualisation—using
-                languages such as Python, Julia and R.
-            </p>
-
-            <p class="mb-0">
-                The event follows the
-                <a href="https://pydataconf.global/coc" target="_blank" rel="noopener noreferrer">
-                    PyData Code of Conduct</a>. Concerns?
-                Call NumFOCUS ED Leah Silen (+1 512‑222‑5449) or e‑mail
-                <a href="mailto:leah@numfocus.org">leah@numfocus.org</a>.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- About – local chapter -->
-<section id="about-roma" class="about-roma-strip text-center snap-section" data-title="PyData Roma Capitale">
-    <div class="container floating-card">
-        <div class="section-heading justify-content-center">
-            <h2 class="fw-bold mb-0">PyData Roma Capitale</h2>
-        </div>
-        <div class="page-description section-lead">
-            <p>
-                This is the Rome chapter of PyData, a community for everyone who loves Python, data, or meeting with tech
-                fellows.
-
-                Our goal is to create an inclusive environment where people can connect, share their work, and exchange
-                ideas on tackling evolving challenges in AI, data science, engineering, research, and industry applications.
-                We are passionate about open-source tools and collaborative learning, bringing together enthusiasts and
-                professionals from diverse backgrounds.
-            </p>
-        </div>
-
-        <ul class="about-highlights list-unstyled mb-4">
-            <li>Share practical know‑how in data science &amp; ML</li>
-            <li>Promote open‑source and ethical data practices</li>
-            <li>Connect pros, students, researchers &amp; hobbyists</li>
-        </ul>
-        <div class="page-description">
-            <p class="mb-0">
-                <a href="https://www.meetup.com/pydata-roma-capitale" target="_blank"
-                   rel="noopener noreferrer">Join our Meetup</a>,
-                propose a talk in the
-                <a href="https://forms.gle/nrXLNhDJcdCyvkrY8" target="_blank"
-                   rel="noopener noreferrer">CFP</a>,
-                or chat on
-                <a href="https://t.me/pydataroma" target="_blank"
-                   rel="noopener noreferrer">Telegram</a>.
-                Ci vediamo al prossimo evento!
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- Board block -->
-<section id="board" class="board-strip snap-section" data-title="Our Board">
-  <div class="container floating-card">
-    <h2 class="fw-bold text-center mb-5">Our Board</h2>
-
-    <div class="row justify-content-center g-4">
-      {% for m in BOARD_MEMBERS %}
-        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="{{ m.linkedin }}" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="{{ m.name }}, {{ m.role }} — LinkedIn profile">
-            <div class="card text-center h-100 shadow-sm border-0">
-              <img src="{{ SITEURL }}/{{ m.photo }}" alt="{{ m.name }}" loading="lazy"
-                   class="board-photo rounded-circle mx-auto mt-4">
-              <div class="card-body">
-                <h5 class="card-title mb-1">{{ m.name }}</h5>
-                <p class="small text-uppercase board-role mb-2">{{ m.role }}</p>
-                <p class="small mb-2">{{ m.tagline }}</p>
-                <span class="board-linkedin-hint" aria-hidden="true">
-                  <i class="bi bi-linkedin"></i> LinkedIn
-                </span>
-              </div>
-            </div>
-          </a>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-
 <!-- Upcoming events -->
 <section id="event" class="strip snap-section" data-title="Upcoming Events">
     <div class="container floating-card">
-        <h2 class="text-center mb-4">Upcoming Events</h2>
-        <div class="row justify-content-center">
-            {% set event_state = namespace(items=[], seen=[]) %}
-            {% for article in articles|sort(attribute='date') %}
-            {% if article.tags and 'event' in article.tags %}
-            {% set event_key = (article.title ~ '|' ~ article.date.strftime('%Y-%m-%d %H:%M'))|lower %}
-            {% if event_key not in event_state.seen %}
-            {% set _ = event_state.seen.append(event_key) %}
-            {% set _ = event_state.items.append(article) %}
-            {% endif %}
-            {% endif %}
-            {% endfor %}
+        <div class="section-heading justify-content-center">
+            <h2 class="fw-bold mb-0">Upcoming Events</h2>
+        </div>
+        <div class="row justify-content-center g-4">
             {% if event_state.items %}
             {% for article in event_state.items %}
             {% set event_location = article.metadata.get('location') if article.metadata else None %}
-            <div class="col-sm-12 col-md-10 col-lg-7 col-xl-6 mb-4">
+            <div class="col-sm-12 col-md-10 col-lg-7 col-xl-6">
                 <a class="event-card-shell" href="{{ SITEURL }}/{{ article.url }}" aria-label="View event details for {{ article.title }}">
                     <div class="card event-card h-100 shadow-sm">
                         <div class="card-body">
@@ -195,10 +93,131 @@
             </div>
             {% endfor %}
             {% else %}
-            <p class="text-center">No upcoming events right now—stay tuned!</p>
+            <p class="text-center mb-0">No upcoming events right now—stay tuned!</p>
             {% endif %}
         </div>
     </div>
+</section>
+
+<!-- Social block -->
+<section id="stay-connected" class="social-strip text-center snap-section" data-title="Community">
+    <div class="container floating-card">
+        <div class="section-heading justify-content-center">
+            <h2 class="fw-bold mb-0">Stay connected</h2>
+        </div>
+
+        <div class="social-pills">
+            {% for name, url, icon in SOCIAL %}
+            {% if icon == "meetup" %}
+            <a class="social-link social-pill" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}">
+                <img src="{{ SITEURL }}/images/meetup.svg" alt="" class="icon-img">
+                <span class="social-label">{{ name }}</span>
+            </a>
+            {% else %}
+            <a class="social-link social-pill" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}">
+                <i class="{{ icon }}" aria-hidden="true"></i>
+                <span class="social-label">{{ name }}</span>
+            </a>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- About – Global PyData & Rome Chapter -->
+<section id="about" class="about-strip snap-section" data-title="About">
+    <div class="container about-grid">
+        <article class="floating-card about-panel">
+            <span class="about-kicker">Global Program</span>
+            <div class="section-heading justify-content-center">
+                <h2 class="fw-bold mb-0">PyData</h2>
+            </div>
+            <div class="page-description section-lead">
+                <p>
+                    <strong>PyData</strong> is an educational program of
+                    <a href="https://numfocus.org" target="_blank" rel="noopener noreferrer">NumFOCUS</a>,
+                    a 501(c)(3) non‑profit dedicated to sustainable open‑source. PyData gives
+                    users and developers of data‑analysis tools a forum to learn and share.
+                </p>
+
+                <p>
+                    The global PyData network discusses best practices, new approaches, and
+                    emerging tech for data management, analytics, and visualisation—using
+                    languages such as Python, Julia and R.
+                </p>
+
+                <p class="mb-0">
+                    The event follows the
+                    <a href="https://pydataconf.global/coc" target="_blank" rel="noopener noreferrer">
+                        PyData Code of Conduct</a>. Concerns?
+                    Call NumFOCUS ED Leah Silen (+1 512‑222‑5449) or e‑mail
+                    <a href="mailto:leah@numfocus.org">leah@numfocus.org</a>.
+                </p>
+            </div>
+        </article>
+
+        <article id="about-roma" class="floating-card about-panel">
+            <span class="about-kicker">Rome Chapter</span>
+            <div class="section-heading justify-content-center">
+                <h2 class="fw-bold mb-0">PyData Roma Capitale</h2>
+            </div>
+            <div class="page-description section-lead">
+                <p>
+                    This is the Rome chapter of PyData, a community for everyone who loves Python, data, or meeting with tech
+                    fellows. Our goal is to create an inclusive environment where people can connect, share their work, and exchange
+                    ideas on AI, data science, engineering, research, and industry applications.
+                </p>
+
+                <ul class="about-highlights list-unstyled mb-3">
+                    <li>Share practical know‑how in data science &amp; ML</li>
+                    <li>Promote open‑source and ethical data practices</li>
+                    <li>Connect pros, students, researchers &amp; hobbyists</li>
+                </ul>
+
+                <p class="mb-0">
+                    <a href="https://www.meetup.com/pydata-roma-capitale" target="_blank"
+                       rel="noopener noreferrer">Join our Meetup</a>,
+                    propose a talk in the
+                    <a href="https://forms.gle/nrXLNhDJcdCyvkrY8" target="_blank"
+                       rel="noopener noreferrer">CFP</a>,
+                    or chat on
+                    <a href="https://t.me/pydataroma" target="_blank"
+                       rel="noopener noreferrer">Telegram</a>.
+                    Ci vediamo al prossimo evento!
+                </p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- Board block -->
+<section id="board" class="board-strip snap-section" data-title="Our Board">
+  <div class="container floating-card">
+    <div class="section-heading justify-content-center mb-4">
+      <h2 class="fw-bold mb-0">Our Board</h2>
+    </div>
+
+    <div class="row justify-content-center g-4">
+      {% for m in BOARD_MEMBERS %}
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+          <a href="{{ m.linkedin }}" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="{{ m.name }}, {{ m.role }} — LinkedIn profile">
+            <div class="card text-center h-100 shadow-sm border-0">
+              <img src="{{ SITEURL }}/{{ m.photo }}" alt="{{ m.name }}" loading="lazy"
+                   class="board-photo rounded-circle mx-auto mt-4">
+              <div class="card-body">
+                <h5 class="card-title mb-1">{{ m.name }}</h5>
+                <p class="small text-uppercase board-role mb-2">{{ m.role }}</p>
+                <p class="small mb-2">{{ m.tagline }}</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 {% endblock %}
