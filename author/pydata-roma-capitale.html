@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>PyData Roma Capitale</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1824">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -28,45 +29,46 @@
             .navbar-toggler {
                 display: none !important;
             }
-
-            html {
-              -ms-overflow-style: auto; /* IE and Edge */
-              scrollbar-width: auto; /* Firefox */
-            }
-
-            html::-webkit-scrollbar {
-              display: auto;
-            }
         </style>
     </noscript>
 </head>
 <body>
-<div class="parallax-background">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="parallax-background" aria-hidden="true">
     <div class="parallax-layer layer-sky"></div>
     <div class="layer-wrapper layer-wrapper-0"><div class="parallax-layer layer-0" data-speed="0.00375" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-1"><div class="parallax-layer layer-1" data-speed="0.0075" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-2"><div class="parallax-layer layer-2" data-speed="0.0125" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-3"><div class="parallax-layer layer-3" data-speed="0.015" data-offset="0" data-lift="-7"></div></div>
 </div>
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" aria-label="Main navigation">
     <div class="container">
-        <a class="navbar-brand fw-bold text-uppercase" href="https://pydataroma.python.it/" title="PyData Roma Capitale">
-            <img src="https://pydataroma.python.it/theme/images/logos/cube_logo.svg" alt="PyData" class="brand-logo" aria-hidden="true">
-            <img src="https://pydataroma.python.it/theme/images/logos/snake_logo.svg" alt="PyData Roma Capitale" class="brand-logo" aria-hidden="true">
+        <a class="navbar-brand fw-bold text-uppercase" href="https://pydataroma.python.it/" title="PyData Roma Capitale" aria-label="PyData Roma Capitale — Home">
+            <img src="https://pydataroma.python.it/theme/images/logos/cube_logo.svg" alt="" class="brand-logo" aria-hidden="true">
+            <img src="https://pydataroma.python.it/theme/images/logos/snake_logo.svg" alt="" class="brand-logo" aria-hidden="true">
         </a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#event">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://pydata.org/code-of-conduct/">Code of Conduct</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#about">
+                        About                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#event">
+                        Events                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://pydata.org/code-of-conduct/" target="_blank" rel="noopener noreferrer">
+                        Code of Conduct <i class="bi bi-box-arrow-up-right nav-external-icon" aria-hidden="true"></i>                    </a>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
-<div class="content">
+<main id="main-content" class="content" tabindex="-1">
 <!-- Hero -->
 <header class="hero-image snap-section" data-title="Home">
     <div class="container hero-grid">
@@ -79,8 +81,8 @@
                 share, and build together in Rome.
             </p>
             <div class="d-grid d-sm-flex hero-actions">
-                <a href="https://www.meetup.com/pydata-roma-capitale" class="btn btn-roma">Join our Meetup</a>
-                <a href="https://forms.gle/nrXLNhDJcdCyvkrY8" class="btn btn-roma">Propose a talk</a>
+                <a href="https://www.meetup.com/pydata-roma-capitale" target="_blank" rel="noopener noreferrer" class="btn btn-roma">Join our Meetup</a>
+                <a href="https://forms.gle/nrXLNhDJcdCyvkrY8" target="_blank" rel="noopener noreferrer" class="btn btn-roma">Propose a talk</a>
             </div>
         </div>
         <div class="hero-visual" hidden>
@@ -92,7 +94,7 @@
         </div>
     </div>
     <a class="scroll-cue" href="#stay-connected" aria-label="Scroll to next section">
-        <i class="bi bi-chevron-down"></i>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
     </a>
 </header>
 
@@ -104,24 +106,24 @@
         </div>
 
         <div class="d-flex justify-content-center flex-wrap gap-4">
-            <a class="social-link" href="https://t.me/pydataroma" aria-label="Telegram">
-                <i class="bi bi-telegram"></i>
+            <a class="social-link" href="https://t.me/pydataroma" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                <i class="bi bi-telegram" aria-hidden="true"></i>
             </a>
-            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" aria-label="LinkedIn">
-                <i class="bi bi-linkedin"></i>
+            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
             </a>
-            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" aria-label="Meetup">
+            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" target="_blank" rel="noopener noreferrer" aria-label="Meetup">
                 <img src="https://pydataroma.python.it/images/meetup.svg" alt="" class="icon-img">
             </a>
-            <a class="social-link" href="https://github.com/PyDataRomaCapitale" aria-label="GitHub">
-                <i class="bi bi-github"></i>
+            <a class="social-link" href="https://github.com/PyDataRomaCapitale" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bi bi-github" aria-hidden="true"></i>
             </a>
         </div>
     </div>
 
 </section>
 
-<!-- About – global PyData -->
+<!-- About – global PyData -->
 <section id="about" class="about-strip text-center snap-section" data-title="PyData">
     <div class="container floating-card">
         <div class="section-heading justify-content-center">
@@ -130,7 +132,7 @@
         <div class="page-description section-lead">
             <p>
                 <strong>PyData</strong> is an educational program of
-                <a href="https://numfocus.org" target="_blank" rel="noopener">NumFOCUS</a>,
+                <a href="https://numfocus.org" target="_blank" rel="noopener noreferrer">NumFOCUS</a>,
                 a 501(c)(3) non‑profit dedicated to sustainable open‑source. PyData gives
                 users and developers of data‑analysis tools a forum to learn and share.
             </p>
@@ -138,25 +140,25 @@
             <p>
                 The global PyData network discusses best practices, new approaches, and
                 emerging tech for data management, analytics, and visualisation—using
-                languages such as Python, Julia and R.
+                languages such as Python, Julia and R.
             </p>
 
             <p class="mb-0">
                 The event follows the
-                <a href="https://pydataconf.global/coc" target="_blank" rel="noopener">
-                    PyData Code of Conduct</a>. Concerns?
-                Call NumFOCUS ED Leah Silen (+1 512‑222‑5449) or e‑mail
+                <a href="https://pydataconf.global/coc" target="_blank" rel="noopener noreferrer">
+                    PyData Code of Conduct</a>. Concerns?
+                Call NumFOCUS ED Leah Silen (+1 512‑222‑5449) or e‑mail
                 <a href="mailto:leah@numfocus.org">leah@numfocus.org</a>.
             </p>
         </div>
     </div>
 </section>
 
-<!-- About – local chapter -->
-<section class="about-roma-strip text-center snap-section" data-title="PyData Roma Capitale">
+<!-- About – local chapter -->
+<section id="about-roma" class="about-roma-strip text-center snap-section" data-title="PyData Roma Capitale">
     <div class="container floating-card">
         <div class="section-heading justify-content-center">
-            <h2 class="fw-bold mb-0">PyData Roma Capitale</h2>
+            <h2 class="fw-bold mb-0">PyData Roma Capitale</h2>
         </div>
         <div class="page-description section-lead">
             <p>
@@ -170,21 +172,21 @@
             </p>
         </div>
 
-        <ul class="list-unstyled mb-4">
-            <li>• Share practical know‑how in data science &amp; ML</li>
-            <li>• Promote open‑source and ethical data practices</li>
-            <li>• Connect pros, students, researchers &amp; hobbyists</li>
+        <ul class="about-highlights list-unstyled mb-4">
+            <li>Share practical know‑how in data science &amp; ML</li>
+            <li>Promote open‑source and ethical data practices</li>
+            <li>Connect pros, students, researchers &amp; hobbyists</li>
         </ul>
         <div class="page-description">
             <p class="mb-0">
                 <a href="https://www.meetup.com/pydata-roma-capitale" target="_blank"
-                   rel="noopener">Join our Meetup</a>,
+                   rel="noopener noreferrer">Join our Meetup</a>,
                 propose a talk in the
                 <a href="https://forms.gle/nrXLNhDJcdCyvkrY8" target="_blank"
-                   rel="noopener">CFP</a>,
+                   rel="noopener noreferrer">CFP</a>,
                 or chat on
                 <a href="https://t.me/pydataroma" target="_blank"
-                   rel="noopener">Telegram</a>.
+                   rel="noopener noreferrer">Telegram</a>.
                 Ci vediamo al prossimo evento!
             </p>
         </div>
@@ -198,92 +200,113 @@
 
     <div class="row justify-content-center g-4">
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/egon-ferri/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/egon-ferri/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Egon Ferri, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Egon.jpg" alt="Egon Ferri"
+              <img src="https://pydataroma.python.it/images/people/Egon.jpg" alt="Egon Ferri" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Egon Ferri</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">CV Engineer @ Immobiliare.it</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">CV Engineer @ Immobiliare.it</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/vincenzoventriglia/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/vincenzoventriglia/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Vincenzo Ventriglia, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Vincenzo.jpg" alt="Vincenzo Ventriglia"
+              <img src="https://pydataroma.python.it/images/people/Vincenzo.jpg" alt="Vincenzo Ventriglia" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Vincenzo Ventriglia</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">ML Engineer & Data Scientist @ INGV</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">ML Engineer & Data Scientist @ INGV</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/carmela-salandr%C3%ACa-843162178/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/carmela-salandr%C3%ACa-843162178/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Carmela Salandria, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Carmela.jpg" alt="Carmela Salandria"
+              <img src="https://pydataroma.python.it/images/people/Carmela.jpg" alt="Carmela Salandria" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Carmela Salandria</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">Data Engineer @ ELIS Innovation Hub </p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">Data Engineer @ ELIS Innovation Hub </p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/francesco-conti-32913b135/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/francesco-conti-32913b135/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Francesco Conti, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Francesco.jpg" alt="Francesco Conti"
+              <img src="https://pydataroma.python.it/images/people/Francesco.jpg" alt="Francesco Conti" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Francesco Conti</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">Data Scientist @ Agile lab</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">Data Scientist @ Agile lab</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/carlo-antonio-venditti-6649b0193/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/carlo-antonio-venditti-6649b0193/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Carlo A. Venditti, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Carlo.jpg" alt="Carlo A. Venditti"
+              <img src="https://pydataroma.python.it/images/people/Carlo.jpg" alt="Carlo A. Venditti" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Carlo A. Venditti</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">Freelance Software Engineer</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">Freelance Software Engineer</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/marcosciacovelli/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/marcosciacovelli/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Marco, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Marco.jpg" alt="Marco"
+              <img src="https://pydataroma.python.it/images/people/Marco.jpg" alt="Marco" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Marco</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">Data Platform Specialist @Verisure</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">Data Platform Specialist @Verisure</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
         </div>
         <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-          <a href="https://www.linkedin.com/in/vanessa-iannozzi-01903725a/" target="_blank" rel="noopener" class="board-card-link">
+          <a href="https://www.linkedin.com/in/vanessa-iannozzi-01903725a/" target="_blank" rel="noopener noreferrer" class="board-card-link" aria-label="Vanessa Iannozzi, Organizer — LinkedIn profile">
             <div class="card text-center h-100 shadow-sm border-0">
-              <img src="https://pydataroma.python.it/images/people/Vanessa.jpg" alt="Vanessa Iannozzi"
+              <img src="https://pydataroma.python.it/images/people/Vanessa.jpg" alt="Vanessa Iannozzi" loading="lazy"
                    class="board-photo rounded-circle mx-auto mt-4">
               <div class="card-body">
                 <h5 class="card-title mb-1">Vanessa Iannozzi</h5>
-                <p class="small text-uppercase text-secondary mb-2">Organizer</p>
-                <p class="small mb-0">Data Scientist presso ELIS Innovation Hub</p>
+                <p class="small text-uppercase board-role mb-2">Organizer</p>
+                <p class="small mb-2">Data Scientist presso ELIS Innovation Hub</p>
+                <span class="board-linkedin-hint" aria-hidden="true">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </span>
               </div>
             </div>
           </a>
@@ -300,17 +323,33 @@
         <h2 class="text-center mb-4">Upcoming Events</h2>
         <div class="row justify-content-center">
             <div class="col-sm-12 col-md-10 col-lg-7 col-xl-6 mb-4">
-                <a class="event-card-shell" href="https://pydataroma.python.it/meetup-event_313716293-meetup-com.html" aria-label="View event details for PyData Roma Capitale Meetup @ Almawave">
+                <a class="event-card-shell" href="https://pydataroma.python.it/meetup-event_317164750-meetup-com.html" aria-label="View event details for PyData Global 2026">
                     <div class="card event-card h-100 shadow-sm">
                         <div class="card-body">
                             <p class="event-card-date">
                                 <i class="bi bi-calendar3" aria-hidden="true"></i>
-                                <span>Tuesday, March 24, 2026</span>
+                                <span>Wednesday, December 9, 2026</span>
                             </p>
-                            <h5 class="card-title">PyData Roma Capitale Meetup @ Almawave</h5>
+                            <h5 class="card-title">PyData Global 2026</h5>
                         </div>
                         <div class="card-footer small">
-                            <span class="event-card-cta">View details <i class="bi bi-arrow-right"></i></span>
+                            <span class="event-card-cta">View details <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-12 col-md-10 col-lg-7 col-xl-6 mb-4">
+                <a class="event-card-shell" href="https://pydataroma.python.it/meetup-event_317700247-meetup-com.html" aria-label="View event details for Meetup dei Meetup â Il diavolo Ã¨ nei tensori">
+                    <div class="card event-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <p class="event-card-date">
+                                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                                <span>Wednesday, December 16, 2026</span>
+                            </p>
+                            <h5 class="card-title">Meetup dei Meetup â Il diavolo Ã¨ nei tensori</h5>
+                        </div>
+                        <div class="card-footer small">
+                            <span class="event-card-cta">View details <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </div>
                     </div>
                 </a>
@@ -319,7 +358,7 @@
     </div>
 </section>
 
-</div>
+</main>
 <footer class="py-4 bg-dark text-white">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <!-- copyright -->
@@ -327,12 +366,12 @@
 
         <!-- socials -->
         <div class="d-flex gap-3">
-            <a class="social-link" href="https://t.me/pydataroma" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" aria-label="Meetup">
+            <a class="social-link" href="https://t.me/pydataroma" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" target="_blank" rel="noopener noreferrer" aria-label="Meetup">
                 <img src="https://pydataroma.python.it/images/meetup.svg" alt="" class="icon-img">
             </a>
-            <a class="social-link" href="https://github.com/PyDataRomaCapitale" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="social-link" href="https://github.com/PyDataRomaCapitale" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
         </div>
     </div>
 </footer>

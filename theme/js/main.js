@@ -7,21 +7,27 @@ document.addEventListener('DOMContentLoaded', function() {
     const parallaxBackground = document.querySelector('.parallax-background');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Detect Android WebView — backdrop-filter, will-change and
-    // simultaneous CSS entry animations cause severe compositing
-    // flicker in WebViews.  Adding .webview-safe disables them.
+    // Detect Android WebView and Mobile WebKit (all iOS/iPadOS browsers use WebKit).
+    // backdrop-filter, will-change, simultaneous CSS entry animations, and
+    // scroll-driven transforms on fixed layers cause compositing flicker on these engines.
     const isAndroidWebView = (function () {
         const ua = navigator.userAgent || '';
-        // "wv" token is the official Android WebView marker.
-        // Some apps use custom WebView variants without "wv", so
-        // also catch "Android" + no "Chrome/XX" (stripped by some
-        // WebViews) or the legacy "; wv)" pattern.
         if (/\bwv\b/.test(ua)) return true;
         if (/Android/.test(ua) && /Version\/[\d.]+/.test(ua) && !/Chrome\//.test(ua)) return true;
         return false;
     })();
 
-    if (isAndroidWebView || prefersReducedMotion.matches) {
+    const isMobileWebKit = (function () {
+        const ua = navigator.userAgent || '';
+        const isAppleTouchDevice = /iP(hone|ad|od)/.test(ua) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isWebKitEngine = /AppleWebKit/i.test(ua);
+        return isAppleTouchDevice && isWebKitEngine;
+    })();
+
+    const isSafeCompositing = isAndroidWebView || isMobileWebKit;
+
+    if (isSafeCompositing || prefersReducedMotion.matches) {
         root.classList.add('webview-safe');
     }
     const snapSections = Array.from(document.querySelectorAll('.snap-section'));
@@ -83,7 +89,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     updateParallaxSizing();
 
-    const parallaxEnabled = layers.length > 0 && !prefersReducedMotion.matches && !isAndroidWebView;
+    let parallaxEnabled = layers.length > 0 && !prefersReducedMotion.matches && !isSafeCompositing;
+    let lastViewportWidth = window.innerWidth || root.clientWidth;
     let ticking = false;
     let resizeRaf = null;
     let activeIndex = 0;
@@ -108,7 +115,10 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!snapSections[index]) return;
         const snapPadding = getScrollPadding();
         const targetTop = Math.max(0, getSectionTop(snapSections[index]) - snapPadding);
-        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        window.scrollTo({
+            top: targetTop,
+            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+        });
     };
 
     const onScroll = () => {
@@ -122,6 +132,14 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     const onResize = () => {
+        const currentWidth = window.innerWidth || root.clientWidth;
+        // Ignore vertical-only resizes (e.g. mobile browser address bar collapse/expand)
+        // to avoid mutating background-position and triggering repaints during scroll.
+        if (currentWidth === lastViewportWidth) {
+            return;
+        }
+        lastViewportWidth = currentWidth;
+
         if (resizeRaf) {
             window.cancelAnimationFrame(resizeRaf);
         }
@@ -203,10 +221,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         snapSections.forEach((section, idx) => {
             const dot = document.createElement('button');
+            dot.type = 'button';
             dot.className = 'snap-dot';
             const label = section.dataset.title || section.querySelector('h2')?.textContent || `Section ${idx + 1}`;
             dot.setAttribute('aria-label', label);
-            // dot.setAttribute('title', label); // Removed to use custom CSS label
             dot.addEventListener('click', () => scrollToSection(idx));
             dotsWrap.appendChild(dot);
         });
@@ -220,7 +238,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const updateSnapUI = () => {
         if (!snapUI) return;
         snapUI.dots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === activeIndex);
+            const isActive = idx === activeIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
         });
     };
 
@@ -262,17 +282,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (idx !== -1) {
                     scrollToSection(idx);
                 } else {
-                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    targetSection.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
                 }
             }
         });
     }
 
+    // Auto-close mobile navbar when a link is clicked
+    const navbarCollapse = document.getElementById('nav');
+    if (navbarCollapse) {
+        navbarCollapse.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!navbarCollapse.classList.contains('show')) return;
+                if (window.bootstrap?.Collapse) {
+                    const instance = window.bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                    instance.hide();
+                } else {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+    }
+
     prefersReducedMotion.addEventListener('change', event => {
         if (event.matches) {
+            parallaxEnabled = false;
             root.classList.add('webview-safe');
             layers.forEach(({ el }) => el.style.transform = '');
-        } else if (!isAndroidWebView) {
+        } else if (!isSafeCompositing) {
+            parallaxEnabled = layers.length > 0;
             root.classList.remove('webview-safe');
             updateParallaxSizing();
             updateLayers();
@@ -312,33 +350,44 @@ document.addEventListener('DOMContentLoaded', function() {
             label.textContent = defaultLabel;
         }
 
+        const showCopiedState = () => {
+            if (label) {
+                label.textContent = copiedLabel;
+            }
+            button.classList.add('is-copied');
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => {
+                if (label) {
+                    label.textContent = defaultLabel;
+                }
+                button.classList.remove('is-copied');
+            }, 1800);
+        };
+
         button.addEventListener('click', async () => {
             const shareUrl = button.dataset.shareUrl;
             if (!shareUrl) {
                 return;
             }
 
-            try {
-                if (shareSupported) {
+            if (shareSupported) {
+                try {
                     await navigator.share({
                         title: shareTitle,
                         url: shareUrl,
                     });
                     return;
-                }
-
-                await copyText(shareUrl);
-                if (label) {
-                    label.textContent = copiedLabel;
-                }
-                button.classList.add('is-copied');
-                window.clearTimeout(resetTimer);
-                resetTimer = window.setTimeout(() => {
-                    if (label) {
-                        label.textContent = defaultLabel;
+                } catch (error) {
+                    if (error && error.name === 'AbortError') {
+                        return;
                     }
-                    button.classList.remove('is-copied');
-                }, 1800);
+                    // Fall back to copying the link if native share fails
+                }
+            }
+
+            try {
+                await copyText(shareUrl);
+                showCopiedState();
             } catch (error) {
                 console.warn('Unable to copy share link', error);
             }

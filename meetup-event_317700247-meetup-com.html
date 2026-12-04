@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>PyData Roma Capitale</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1824">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
@@ -28,57 +29,62 @@
             .navbar-toggler {
                 display: none !important;
             }
-
-            html {
-              -ms-overflow-style: auto; /* IE and Edge */
-              scrollbar-width: auto; /* Firefox */
-            }
-
-            html::-webkit-scrollbar {
-              display: auto;
-            }
         </style>
     </noscript>
 </head>
 <body>
-<div class="parallax-background">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="parallax-background" aria-hidden="true">
     <div class="parallax-layer layer-sky"></div>
     <div class="layer-wrapper layer-wrapper-0"><div class="parallax-layer layer-0" data-speed="0.00375" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-1"><div class="parallax-layer layer-1" data-speed="0.0075" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-2"><div class="parallax-layer layer-2" data-speed="0.0125" data-offset="0"></div></div>
     <div class="layer-wrapper layer-wrapper-3"><div class="parallax-layer layer-3" data-speed="0.015" data-offset="0" data-lift="-7"></div></div>
 </div>
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" aria-label="Main navigation">
     <div class="container">
-        <a class="navbar-brand fw-bold text-uppercase" href="https://pydataroma.python.it/" title="PyData Roma Capitale">
-            <img src="https://pydataroma.python.it/theme/images/logos/cube_logo.svg" alt="PyData" class="brand-logo" aria-hidden="true">
-            <img src="https://pydataroma.python.it/theme/images/logos/snake_logo.svg" alt="PyData Roma Capitale" class="brand-logo" aria-hidden="true">
+        <a class="navbar-brand fw-bold text-uppercase" href="https://pydataroma.python.it/" title="PyData Roma Capitale" aria-label="PyData Roma Capitale — Home">
+            <img src="https://pydataroma.python.it/theme/images/logos/cube_logo.svg" alt="" class="brand-logo" aria-hidden="true">
+            <img src="https://pydataroma.python.it/theme/images/logos/snake_logo.svg" alt="" class="brand-logo" aria-hidden="true">
         </a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/#event">Events</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://pydata.org/code-of-conduct/">Code of Conduct</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#about">
+                        About                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#event">
+                        Events                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://pydata.org/code-of-conduct/" target="_blank" rel="noopener noreferrer">
+                        Code of Conduct <i class="bi bi-box-arrow-up-right nav-external-icon" aria-hidden="true"></i>                    </a>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
-<div class="content">
+<main id="main-content" class="content" tabindex="-1">
 <section class="article-shell py-5">
   <div class="container">
     <article class="floating-card event-detail-card">
+      <a class="event-back-link" href="https://pydataroma.python.it/#event">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Back to events</span>
+      </a>
       <div class="event-detail-topline">Upcoming event</div>
       <p class="event-card-date event-detail-date">
         <i class="bi bi-calendar3" aria-hidden="true"></i>
-        <span>Tuesday, March 24, 2026</span>
+        <span>Wednesday, December 16, 2026</span>
       </p>
-      <h1 class="event-detail-title">PyData Roma Capitale Meetup @ Almawave</h1>
+      <h1 class="event-detail-title">Meetup dei Meetup â Il diavolo Ã¨ nei tensori</h1>
       <p class="event-detail-summary">Join the PyData Roma Capitale community for this upcoming meetup in Rome.</p>
       <div class="event-detail-actions">
-        <a class="btn btn-roma event-meetup-btn" href="https://www.meetup.com/pydata-roma-capitale/events/313716293" target="_blank" rel="noopener">
+        <a class="btn btn-roma event-meetup-btn" href="https://www.meetup.com/pydata-roma-capitale/events/317700247" target="_blank" rel="noopener noreferrer">
           <img src="https://pydataroma.python.it/images/meetup.svg" alt="" aria-hidden="true" class="event-meetup-btn-icon">
           <span>RSVP on Meetup</span>
         </a>
@@ -88,9 +94,9 @@
         <div class="event-share-actions">
           <a
             class="event-share-button event-share-button-linkedin"
-            href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.meetup.com/pydata-roma-capitale/events/313716293"
+            href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.meetup.com/pydata-roma-capitale/events/317700247"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             <i class="bi bi-linkedin" aria-hidden="true"></i>
             <span>Share on LinkedIn</span>
@@ -98,8 +104,8 @@
           <button
             class="event-share-button event-share-button-generic copy-share-button"
             type="button"
-            data-share-url="https://www.meetup.com/pydata-roma-capitale/events/313716293"
-            data-share-title="PyData Roma Capitale Meetup @ Almawave"
+            data-share-url="https://www.meetup.com/pydata-roma-capitale/events/317700247"
+            data-share-title="Meetup dei Meetup â Il diavolo Ã¨ nei tensori"
             data-share-label="Share link"
             data-copy-label="Copy link"
             data-copied-label="Link copied"
@@ -116,7 +122,7 @@
     </article>
   </div>
 </section>
-</div>
+</main>
 <footer class="py-4 bg-dark text-white">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
         <!-- copyright -->
@@ -124,12 +130,12 @@
 
         <!-- socials -->
         <div class="d-flex gap-3">
-            <a class="social-link" href="https://t.me/pydataroma" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" aria-label="Meetup">
+            <a class="social-link" href="https://t.me/pydataroma" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://www.linkedin.com/company/pydata-roma" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://www.meetup.com/pydata-roma-capitale" target="_blank" rel="noopener noreferrer" aria-label="Meetup">
                 <img src="https://pydataroma.python.it/images/meetup.svg" alt="" class="icon-img">
             </a>
-            <a class="social-link" href="https://github.com/PyDataRomaCapitale" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a class="social-link" href="https://github.com/PyDataRomaCapitale" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
         </div>
     </div>
 </footer>
